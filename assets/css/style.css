@@ -1,0 +1,188 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-areas:
+    "nav"
+    "filtros"
+    "main"
+    "footer";
+
+    grid-template-rows:
+    auto
+    auto
+    1fr
+    auto;
+}
+
+/* NAV */
+
+nav{
+    grid-area:nav;
+
+    background:#1f3c88;
+    color:white;
+
+    padding:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.menu-desktop{
+    display:none;
+}
+
+.menu-mobile{
+    font-size:1.5rem;
+}
+
+/* FILTROS */
+
+.filtros{
+    grid-area:filtros;
+
+    background:#e5e7eb;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+
+    padding:20px;
+}
+
+.filtros select{
+    padding:10px;
+}
+
+/* PRODUCTOS */
+
+main{
+    grid-area:main;
+
+    padding:20px;
+
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    width:250px;
+
+    border:1px solid #dcdcdc;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    background:white;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    margin-top:15px;
+}
+
+.card p{
+    margin:10px 0;
+}
+
+.card button{
+    background:#1f3c88;
+    color:white;
+
+    border:none;
+
+    padding:10px 20px;
+
+    cursor:pointer;
+
+    border-radius:5px;
+}
+
+/* FOOTER */
+
+footer{
+    grid-area:footer;
+
+    background:#0f172a;
+    color:white;
+
+    text-align:center;
+
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.redes{
+    font-size:1.5rem;
+
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+/* DESKTOP */
+
+@media (min-width:576px){
+
+    .container{
+
+        grid-template-columns:250px 1fr;
+
+        grid-template-areas:
+        "nav filtros"
+        "nav main"
+        "footer footer";
+    }
+
+    nav{
+        flex-direction:column;
+        justify-content:flex-start;
+        gap:40px;
+    }
+
+    .menu-desktop{
+        display:flex;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .menu-desktop a{
+        text-decoration:none;
+        color:white;
+    }
+
+    .menu-mobile{
+        display:none;
+    }
+}
